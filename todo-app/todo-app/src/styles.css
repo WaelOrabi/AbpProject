@@ -1,0 +1,29 @@
+/* Global theme */
+:root{
+  --bg:#fafafa;
+  --text:#111;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --primary:#111;
+  --primary-contrast:#fff;
+}
+
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif}
+
+/* Utilities */
+.container{max-width:1000px;margin:0 auto;padding:1rem}
+.row{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{border:1px solid var(--border);background:#fff;padding:.4rem .7rem;border-radius:.5rem;cursor:pointer}
+.btn-primary{background:var(--primary);color:var(--primary-contrast);border-color:var(--primary)}
+.btn-ghost{background:#fff}
+.btn[disabled]{opacity:.6;cursor:not-allowed}
+.input{padding:.5rem;border:1px solid var(--border);border-radius:.5rem;min-width:220px;background:#fff}
+.select{padding:.5rem;border:1px solid var(--border);border-radius:.5rem;background:#fff}
+.badge{font-size:.75rem;padding:.15rem .4rem;border-radius:.4rem;background:#eef}
+.alert{border:1px solid var(--border);background:#fff3f3;color:#7f1d1d;padding:.5rem .75rem;border-radius:.5rem}
+.muted{color:var(--muted)}
+
+/* Lists */
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:.5rem}
+@media (min-width:600px){.list{grid-template-columns:1fr 1fr}}

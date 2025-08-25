@@ -1,0 +1,9 @@
+<ul class="list" *ngIf="todos?.length; else none">
+  <app-todo-item
+    *ngFor="let t of todos; trackBy: trackById"
+    [todo]="t"
+    (toggle)="toggle.emit($event)"
+    (remove)="remove.emit($event)"
+  />
+</ul>
+<ng-template #none><ng-content /></ng-template>

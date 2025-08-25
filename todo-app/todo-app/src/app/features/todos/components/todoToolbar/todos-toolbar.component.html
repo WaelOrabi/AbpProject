@@ -1,0 +1,6 @@
+<div class="row" style="margin:.5rem 0 1rem">
+  <button class="btn" (click)="toggleAll.emit()" [disabled]="!(counts?.total)||loading">Toggle all</button>
+  <button class="btn" (click)="clearCompleted.emit()" [disabled]="!(counts?.completed)||loading">Clear completed</button>
+  <span class="muted" *ngIf="loading">Loading...</span>
+</div>
+<div class="alert" *ngIf="error as e">{{ e }}</div>

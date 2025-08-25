@@ -1,0 +1,7 @@
+:host{display:contents}
+li{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.6rem .75rem;border:1px solid #eee;border-radius:.5rem;background:#fff}
+li.done{opacity:.7}
+.badge{font-size:.75rem;padding:.15rem .4rem;border-radius:.4rem;background:#eef}
+.badge-high{background:#ffe6e6}
+.badge-low{background:#e6ffe6}
+.remove{background:#fff;border:1px solid #eee;border-radius:.4rem;cursor:pointer}

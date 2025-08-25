@@ -1,0 +1,8 @@
+<header class="header">
+  <h2>Todos ({{ counts?.active }}/{{ counts?.total }} active)</h2>
+  <div class="filters" role="group" aria-label="Filters">
+    <button [class.active]="filter === 'all'" (click)="onFilter('all')">All</button>
+    <button [class.active]="filter === 'active'" (click)="onFilter('active')">Active</button>
+    <button [class.active]="filter === 'completed'" (click)="onFilter('completed')">Completed</button>
+  </div>
+</header>

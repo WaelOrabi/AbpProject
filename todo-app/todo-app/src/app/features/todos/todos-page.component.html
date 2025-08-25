@@ -1,0 +1,25 @@
+<section class="todos">
+  <app-todos-header
+    [counts]="store.counts()"
+    [filter]="store.filter()"
+    (filterChange)="onFilterChange($event)"
+  />
+  
+  <app-todo-add-form (create)="onCreate($event)" />
+
+  <app-todos-toolbar
+    [counts]="store.counts()"
+    [loading]="store.loading()"
+    [error]="store.error()"
+    (toggleAll)="store.toggleAll()"
+    (clearCompleted)="store.clearCompleted()"
+  />
+
+  <app-todo-list
+    [todos]="store.filteredTodos()"
+    (toggle)="store.toggle($event)"
+    (remove)="store.remove($event)"
+  >
+    <app-todos-empty-state *ngIf="!store.counts().total" />
+  </app-todo-list>
+</section>

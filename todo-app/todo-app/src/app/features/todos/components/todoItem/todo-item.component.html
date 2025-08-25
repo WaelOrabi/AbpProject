@@ -1,0 +1,8 @@
+<li [ngClass]="{ done: todo.completed, high: todo.priority==='high', low: todo.priority==='low' }">
+  <label>
+    <input type="checkbox" [checked]="todo.completed" (change)="onToggle()" />
+    <span [ngStyle]="{ 'text-decoration': todo.completed ? 'line-through' : 'none' }" [appStatusColor]="todo.priority" [completed]="todo.completed">{{ todo.title }}</span>
+  </label>
+  <span class="badge" [class.badge-high]="todo.priority==='high'" [class.badge-low]="todo.priority==='low'">{{ todo.priority }}</span>
+  <button class="remove" (click)="onRemove()" aria-label="Remove todo">✕</button>
+</li>
