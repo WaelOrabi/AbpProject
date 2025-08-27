@@ -1,3 +1,11 @@
 :host{display:block}
-.row{display:flex;gap:.5rem;align-items:center}
-.input{flex:1}
+.row{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+.input{flex:1 1 320px;min-width:220px}
+.select{min-width:140px}
+.btn{flex:0 0 auto}
+
+@media (max-width:600px){
+  .row{gap:.5rem}
+  .input{flex:1 1 100%;min-width:0}
+  .select{flex:1 1 140px}
+}

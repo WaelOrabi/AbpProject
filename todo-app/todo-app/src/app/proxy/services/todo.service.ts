@@ -1,14 +1,16 @@
 import type { CreateUpdateTodoDto, TodoDto } from './dtos/models';
 import { RestService, Rest } from '@abp/ng.core';
 import type { PagedAndSortedResultRequestDto, PagedResultDto } from '@abp/ng.core';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 
 @Injectable({
   providedIn: 'root',
 })
 export class TodoService {
-  apiName = 'default';
+  apiName = 'Default';
   
+
+  private readonly restService = inject(RestService);
 
   create = (input: CreateUpdateTodoDto, config?: Partial<Rest.Config>) =>
     this.restService.request<any, TodoDto>({
@@ -52,5 +54,4 @@ export class TodoService {
     },
     { apiName: this.apiName,...config });
 
-  constructor(private restService: RestService) {}
 }

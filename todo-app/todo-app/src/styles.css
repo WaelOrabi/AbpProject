@@ -1,4 +1,3 @@
-/* Global theme */
 :root{
   --bg:#fafafa;
   --text:#111;
@@ -6,12 +5,13 @@
   --border:#e5e7eb;
   --primary:#111;
   --primary-contrast:#fff;
+  --radius:.75rem;
+  --shadow: 0 1px 3px rgba(0,0,0,.06);
 }
 
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif}
 
-/* Utilities */
 .container{max-width:1000px;margin:0 auto;padding:1rem}
 .row{display:flex;gap:.75rem;flex-wrap:wrap}
 .btn{border:1px solid var(--border);background:#fff;padding:.4rem .7rem;border-radius:.5rem;cursor:pointer}
@@ -27,3 +27,14 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-appl
 /* Lists */
 .list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:.5rem}
 @media (min-width:600px){.list{grid-template-columns:1fr 1fr}}
+
+*, *::before, *::after{box-sizing:border-box}
+.btn, .input, .select{transition:border-color .2s, box-shadow .2s, background .2s}
+.btn:hover:not([disabled]){filter:brightness(.98)}
+.input:focus-visible, .select:focus-visible, .btn:focus-visible{outline:2px solid var(--primary); outline-offset:2px}
+
+.card{border:1px solid var(--border); background:#fff; border-radius:var(--radius); box-shadow:var(--shadow)}
+
+@media (max-width:600px){
+  .row > .input, .row > .select{flex:1 1 100%; min-width:0}
+}

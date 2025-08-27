@@ -20,6 +20,6 @@
     (toggle)="store.toggle($event)"
     (remove)="store.remove($event)"
   >
-    <app-todos-empty-state *ngIf="!store.counts().total" />
+    @if (!store.counts().total) { <app-todos-empty-state /> }
   </app-todo-list>
 </section>

@@ -1,10 +1,8 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-todos-toolbar',
-  standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './todos-toolbar.component.html',
   styleUrl: './todos-toolbar.component.css'
 })
