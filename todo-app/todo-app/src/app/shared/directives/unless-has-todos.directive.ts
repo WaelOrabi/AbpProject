@@ -1,13 +1,13 @@
-import { Directive, Input, TemplateRef, ViewContainerRef } from '@angular/core';
+import { Directive, Input, TemplateRef, ViewContainerRef, inject } from '@angular/core';
 
 @Directive({
   selector: '[appUnlessHasTodos]',
-  standalone: true
 })
 export class UnlessHasTodosDirective {
   private hasView = false;
 
-  constructor(private tpl: TemplateRef<any>, private vcr: ViewContainerRef) {}
+  private tpl: TemplateRef<any> = inject(TemplateRef);
+  private vcr = inject(ViewContainerRef);
 
   @Input('appUnlessHasTodos') set count(count: number | null | undefined) {
     const shouldShow = !count || count === 0;

@@ -1,12 +1,10 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { Todo } from '../../../../shared/models/todo.model';
 import { TodoItemComponent } from '../todoItem/todo-item.component';
 
 @Component({
   selector: 'app-todo-list',
-  standalone: true,
-  imports: [CommonModule, TodoItemComponent],
+  imports: [TodoItemComponent],
   templateUrl: './todo-list.component.html',
   styleUrl: './todo-list.component.css'
 })

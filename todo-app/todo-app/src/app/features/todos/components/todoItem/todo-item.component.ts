@@ -1,12 +1,11 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { NgClass, NgStyle } from '@angular/common';
 import { Todo } from '../../../../shared/models/todo.model';
 import { StatusColorDirective } from '../../../../shared/directives/status-color.directive';
 
 @Component({
   selector: 'app-todo-item',
-  standalone: true,
-  imports: [CommonModule, StatusColorDirective],
+  imports: [NgClass, NgStyle, StatusColorDirective],
   templateUrl: './todo-item.component.html',
   styleUrl: './todo-item.component.css'
 })

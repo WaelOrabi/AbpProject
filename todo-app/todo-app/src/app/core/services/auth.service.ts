@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, signal, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { tap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
@@ -12,7 +12,7 @@ export class AuthService {
   private readonly clientId = 'TodoApp_App';
   private readonly scope = 'openid profile email roles TodoApp offline_access';
 
-  constructor(private http: HttpClient) {}
+  private http = inject(HttpClient);
 
   login(username: string, password: string): Observable<void> {
     const body = new HttpParams()

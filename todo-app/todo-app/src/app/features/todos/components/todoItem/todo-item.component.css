@@ -1,7 +1,13 @@
 :host{display:contents}
-li{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.6rem .75rem;border:1px solid #eee;border-radius:.5rem;background:#fff}
+li{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.6rem .75rem;border:1px solid #eee;border-radius:.5rem;background:#fff;transition:box-shadow .2s}
+li:hover{box-shadow:0 1px 3px rgba(0,0,0,.06)}
 li.done{opacity:.7}
+label{display:flex;align-items:center;gap:.5rem;flex:1;min-width:0}
+label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .badge{font-size:.75rem;padding:.15rem .4rem;border-radius:.4rem;background:#eef}
 .badge-high{background:#ffe6e6}
 .badge-low{background:#e6ffe6}
-.remove{background:#fff;border:1px solid #eee;border-radius:.4rem;cursor:pointer}
+.remove{background:#fff;border:1px solid #eee;border-radius:.4rem;cursor:pointer;line-height:1;padding:.25rem .4rem}
+@media (max-width:480px){
+  label span{white-space:normal}
+}

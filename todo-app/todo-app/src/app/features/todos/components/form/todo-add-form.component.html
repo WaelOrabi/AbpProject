@@ -6,7 +6,7 @@
     <option value="high">High</option>
   </select>
   <button class="btn" type="submit" [disabled]="form.invalid || submitting">Add Todo</button>
-  <small class="error" *ngIf="form.controls.title.invalid && form.controls.title.touched">
-    Title is required (min 2 chars)
-  </small>
+  @if (form.controls.title.invalid && form.controls.title.touched) {
+    <small class="error">Title is required (min 2 chars)</small>
+  }
 </form>

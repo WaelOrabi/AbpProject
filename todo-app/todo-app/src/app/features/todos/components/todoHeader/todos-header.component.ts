@@ -1,12 +1,9 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 export type TodosFilter = 'all' | 'active' | 'completed';
 
 @Component({
   selector: 'app-todos-header',
-  standalone: true,
-  imports: [CommonModule],
   templateUrl: './todos-header.component.html',
   styleUrl: './todos-header.component.css'
 })
