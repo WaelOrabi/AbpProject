@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Cors;
+using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -48,6 +48,9 @@ using Volo.Abp.Security.Claims;
 using Volo.Abp.UI.Navigation.Urls;
 using Volo.Abp.Validation.Localization;
 using Volo.Abp.VirtualFileSystem;
+using TodoApp.Permissions;
+using Grpc.Core;
+using Grpc.AspNetCore.Server;
 
 namespace TodoApp;
 
@@ -165,6 +168,8 @@ public class TodoAppModule : AbpModule
         ConfigureCors(context, configuration);
         ConfigureDataProtection(context);
         ConfigureEfCore(context);
+        ConfigurePermissions();
+        ConfigureGrpc(context);
     }
 
     private void ConfigureAuthentication(ServiceConfigurationContext context)
@@ -344,6 +349,16 @@ public class TodoAppModule : AbpModule
 
     }
 
+    private void ConfigurePermissions()
+    {
+        Configure<AbpAuthorizationOptions>(options => { });
+    }
+
+    private void ConfigureGrpc(ServiceConfigurationContext context)
+    {
+        context.Services.AddGrpc();
+    }
+
     public override void OnApplicationInitialization(ApplicationInitializationContext context)
     {
         var app = context.GetApplicationBuilder();
@@ -390,5 +405,8 @@ public class TodoAppModule : AbpModule
         app.UseAuditing();
         app.UseAbpSerilogEnrichers();
         app.UseConfiguredEndpoints();
+
+        // Map gRPC services
+        app.MapGrpcService<TodoApp.Grpc.TodoGrpcService>();
     }
 }

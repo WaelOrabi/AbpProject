@@ -4,6 +4,11 @@
     "AppName": "TodoApp",
     "Welcome_Title": "Welcome",
     "Welcome_Text": "This is a minimalist, single layer application startup template for the ABP Framework.",
-    "Menu:Home": "Home"
+    "Menu:Home": "Home",
+    "Permission:TodoApp": "Todo application",
+    "Permission:Todos": "Todos",
+    "Permission:Todos.Create": "Create todo",
+    "Permission:Todos.Update": "Update todo",
+    "Permission:Todos.Delete": "Delete todo"
   }
 }

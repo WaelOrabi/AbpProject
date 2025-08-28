@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+option csharp_namespace = "TodoApp.Grpc";
+
+import "google/protobuf/timestamp.proto";
+
+package todoapp;
+
+service TodoGrpc {
+  rpc GetTodo (GetTodoRequest) returns (TodoReply);
+  rpc ListTodos (ListTodosRequest) returns (ListTodosReply);
+  rpc CreateTodo (CreateTodoRequest) returns (TodoReply);
+  rpc UpdateTodo (UpdateTodoRequest) returns (TodoReply);
+  rpc DeleteTodo (DeleteTodoRequest) returns (DeleteTodoReply);
+}
+
+message GetTodoRequest { string id = 1; }
+
+message ListTodosRequest {
+  string filter = 1;
+  int32 skip = 2;
+  int32 take = 3;
+}
+
+message CreateTodoRequest {
+  string title = 1;
+  bool isCompleted = 2;
+  google.protobuf.Timestamp dueDate = 3; // optional
+}
+
+message UpdateTodoRequest {
+  string id = 1;
+  string title = 2;
+  bool isCompleted = 3;
+  google.protobuf.Timestamp dueDate = 4; // optional
+}
+
+message DeleteTodoRequest { string id = 1; }
+
+message DeleteTodoReply { bool success = 1; }
+
+message TodoReply {
+  string id = 1;
+  string title = 2;
+  bool isCompleted = 3;
+  google.protobuf.Timestamp dueDate = 4; // optional
+  string createdAt = 5;
+}
+
+message ListTodosReply {
+  int64 total = 1;
+  repeated TodoReply items = 2;
+}
+

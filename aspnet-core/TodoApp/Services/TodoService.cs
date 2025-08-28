@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using TodoApp.Entities;
+using TodoApp.Permissions;
 using TodoApp.Services.Dtos;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
@@ -11,7 +12,7 @@ using Volo.Abp.Domain.Repositories;
 
 namespace TodoApp.Services;
 
-[AllowAnonymous]
+[Authorize]
 public class TodoService : CrudAppService<
     Todo,
     TodoDto,
@@ -22,7 +23,11 @@ public class TodoService : CrudAppService<
     public TodoService(IRepository<Todo, Guid> repository)
         : base(repository)
     {
-        
+        GetPolicyName = TodoAppPermissions.Todos.Default;
+        GetListPolicyName = TodoAppPermissions.Todos.Default;
+        CreatePolicyName = TodoAppPermissions.Todos.Create;
+        UpdatePolicyName = TodoAppPermissions.Todos.Update;
+        DeletePolicyName = TodoAppPermissions.Todos.Delete;
     }
 
     public override async Task<PagedResultDto<TodoDto>> GetListAsync(GetTodoListInput input)
